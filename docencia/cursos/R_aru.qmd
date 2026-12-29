@@ -9,7 +9,6 @@ aliases:
   - "/talks/2020/07/11/R_aru.html"
 ---
 
-* Repositorio de la materia: [Aquí](https://github.com/AlvaroLimber/R_aru)
 * Lista de reproducción en youtube: [Aquí](https://www.youtube.com/playlist?list=PL1bQNHPTDXvIMA428Eo-MEbN0rjgBvGCB)
 
 
