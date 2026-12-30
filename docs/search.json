@@ -4,14 +4,28 @@
     "href": "software.html",
     "title": "Software y código",
     "section": "",
-    "text": "Código abierto y materiales reproducibles. Todo mi código está en  GitHub."
+    "text": "Paquetes, tableros y materiales reproducibles. El resto de mi código público está en  GitHub."
+  },
+  {
+    "objectID": "software.html#paquetes",
+    "href": "software.html#paquetes",
+    "title": "Software y código",
+    "section": "Paquetes",
+    "text": "Paquetes\n\naruResearch\nPaquete de R con plantillas de R Markdown para presentaciones, briefs, notas metodológicas y artículos de la revista Aru Search.\nremotes::install_github(\"AlvaroLimber/aruResearch\")\nR · Fundación Aru · Licencia MIT\n Documentación  Código"
+  },
+  {
+    "objectID": "software.html#tableros",
+    "href": "software.html#tableros",
+    "title": "Software y código",
+    "section": "Tableros",
+    "text": "Tableros\n\n\n\n\n\nÓrgano Ejecutivo de Bolivia 2026\nEstructura del Ejecutivo según el Decreto Supremo 5675: árbol interactivo por ministerio y buscador de instituciones.\nQuarto · 2026\n Ver tablero  Código\n\n\n\n\n\n\n\nPobreza multidimensional en Oruro\nIncidencia, intensidad e índice de pobreza multidimensional (Alkire-Foster) en municipios del Altiplano Sur de Oruro.\nR · flexdashboard · Fundación Aru · 2021\n Ver tablero  Código\n\n\n\n\n\n\n\nDesigualdad del ingreso en América Latina\nDesfile de Pen, cociente entre centiles y Gini en 14 países, 1999–2018. Preparado para el concurso de visualización COVID-19, una pandemia, varias realidades.\nR · Spark · 2020\n Ver tablero  Código"
   },
   {
     "objectID": "software.html#material-de-cursos",
     "href": "software.html#material-de-cursos",
     "title": "Software y código",
     "section": "Material de cursos",
-    "text": "Material de cursos\nLos libros de apuntes de mis materias (Minería de Datos, Psicoestadística, Big Data en R, Estadística I y II, entre otros) están en Docencia → Apuntes en línea."
+    "text": "Material de cursos\nLos libros de apuntes de mis materias, con código en R y ejercicios en JASP, están en Docencia."
   },
   {
     "objectID": "publicaciones.html",

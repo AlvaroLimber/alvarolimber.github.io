@@ -5,15 +5,71 @@ aliases:
   - "/code.html"
 ---
 
-Código abierto y materiales reproducibles. Todo mi código está en [{{< fa brands github >}} GitHub](https://github.com/AlvaroLimber).
+Paquetes, tableros y materiales reproducibles. El resto de mi código público está en [{{< fa brands github >}} GitHub](https://github.com/AlvaroLimber).
+
+## Paquetes
 
 ::: {.sw-card}
-#### Pobreza multidimensional en R {.unnumbered .unlisted}
-Código en R para el cálculo del índice de pobreza multidimensional y sus componentes.
+#### aruResearch {.unnumbered .unlisted}
 
-[{{< fa brands github >}} Repositorio](https://github.com/AlvaroLimber){.btn .btn-outline-primary .btn-sm}
+Paquete de R con plantillas de R Markdown para presentaciones, *briefs*, notas metodológicas y artículos de la revista Aru Search.
+
+```r
+remotes::install_github("AlvaroLimber/aruResearch")
+```
+
+[R · Fundación Aru · Licencia MIT]{.sw-meta}
+
+[{{< fa book >}} Documentación](https://alvarolimber.github.io/aruResearch/){.btn .btn-outline-primary .btn-sm} [{{< fa brands github >}} Código](https://github.com/AlvaroLimber/aruResearch){.btn .btn-outline-primary .btn-sm}
+:::
+
+## Tableros
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.sw-card}
+[![](images/software/vinculacion.jpg){.sw-img fig-alt="Árbol interactivo de ministerios"}](https://alvarolimber.github.io/vis/dashboard.html)
+
+#### Órgano Ejecutivo de Bolivia 2026 {.unnumbered .unlisted}
+
+Estructura del Ejecutivo según el Decreto Supremo 5675: árbol interactivo por ministerio y buscador de instituciones.
+
+[Quarto · 2026]{.sw-meta}
+
+[{{< fa chart-column >}} Ver tablero](https://alvarolimber.github.io/vis/dashboard.html){.btn .btn-outline-primary .btn-sm} [{{< fa brands github >}} Código](https://github.com/AlvaroLimber/vis){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.sw-card}
+[![](images/software/ipm-oruro.jpg){.sw-img fig-alt="Tablero de pobreza multidimensional"}](https://alvarolimber.github.io/IPM_ORURO/ipm.html)
+
+#### Pobreza multidimensional en Oruro {.unnumbered .unlisted}
+
+Incidencia, intensidad e índice de pobreza multidimensional (Alkire-Foster) en municipios del Altiplano Sur de Oruro.
+
+[R · flexdashboard · Fundación Aru · 2021]{.sw-meta}
+
+[{{< fa chart-column >}} Ver tablero](https://alvarolimber.github.io/IPM_ORURO/ipm.html){.btn .btn-outline-primary .btn-sm} [{{< fa brands github >}} Código](https://github.com/AlvaroLimber/IPM_ORURO){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.sw-card}
+[![](images/software/desigualdad-bid.jpg){.sw-img fig-alt="Tablero de desigualdad del ingreso"}](https://alvarolimber.github.io/bid_vis/bid_vis.html)
+
+#### Desigualdad del ingreso en América Latina {.unnumbered .unlisted}
+
+Desfile de Pen, cociente entre centiles y Gini en 14 países, 1999–2018. Preparado para el concurso de visualización *COVID-19, una pandemia, varias realidades*.
+
+[R · Spark · 2020]{.sw-meta}
+
+[{{< fa chart-column >}} Ver tablero](https://alvarolimber.github.io/bid_vis/bid_vis.html){.btn .btn-outline-primary .btn-sm} [{{< fa brands github >}} Código](https://github.com/AlvaroLimber/bid_vis){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+
 :::
 
 ## Material de cursos
 
-Los libros de apuntes de mis materias (Minería de Datos, Psicoestadística, Big Data en R, Estadística I y II, entre otros) están en [Docencia → Apuntes en línea](docencia/index.qmd#apuntes-en-línea).
+Los libros de apuntes de mis materias, con código en R y ejercicios en JASP, están en [Docencia](docencia/index.qmd).

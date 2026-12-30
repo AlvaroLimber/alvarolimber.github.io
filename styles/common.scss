@@ -47,7 +47,12 @@ $body-bg: #ffffff !default;
 .pub-item details summary { cursor: pointer; color: $link-color; display: inline; margin-right: .75rem; }
 .pub-item pre { font-size: .8rem; background: $card-bg; padding: .5rem; white-space: pre-wrap; }
 
-.sw-card { border: 1px solid $card-border; border-radius: .5rem; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.sw-card { border: 1px solid $card-border; border-radius: .5rem; padding: 1rem 1.25rem; margin-bottom: 1rem;
+  h4 { margin-top: 0; }
+  .sw-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: .35rem; border: 1px solid $card-border; }
+  .sw-meta { font-size: .85rem; opacity: .75; }
+}
+.g-col-12 > .sw-card { height: 100%; margin-bottom: 0; }
 
 // Pie de página de 3 columnas (como el sitio actual)
 #site-footer {
