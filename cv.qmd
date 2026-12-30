@@ -96,6 +96,7 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 ## Consultorías y capacitación
 
 ::: {.cronologia}
+- **2026** — Mentoría en inteligencia artificial, análisis de datos y herramientas para soluciones tecnológicas. Fundación Construir.
 - **2025** — Capacitación en Econometría con R. Escuela de Gestión Pública Plurinacional (EGPP).
 - **2025** — Expositor, mesa de trabajo *Perspectivas del voto*. Friedrich Ebert Stiftung (FES).
 - **2021** — Línea base para la evaluación del PEI 2017–2021. Banco de Desarrollo Productivo (BDP).
@@ -135,6 +136,7 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 ## Formación complementaria
 
 ::: {.cronologia}
+- **2026** — Análisis Espacial Moderno con Python y R. Texas A&M AgriLife Research y UCB, Bolivia
 - **2024** — ArcGIS aplicado a la cartografía estadística
 - **2017** — Practical Bayes for Beginners. ISI World Statistics Congress, Marruecos
 - **2016** — Sampling, Weighting and Estimation. GESIS Summer School, Alemania

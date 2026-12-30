@@ -64,6 +64,7 @@ La lista completa está en el [CV](cv.qmd).
 ## Formación complementaria
 
 ::: {.cronologia}
+- **2026** — Análisis Espacial Moderno con Python y R. Texas A&M AgriLife Research y UCB, Bolivia
 - **2024** — ArcGIS aplicado a la cartografía estadística
 - **2017** — Practical Bayes for Beginners. ISI World Statistics Congress, Marruecos
 - **2016** — Sampling, Weighting and Estimation. GESIS Summer School, Alemania

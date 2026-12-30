@@ -16,6 +16,9 @@
       nivel: "Pregrado"
       detalle: "UCB · Psicología"
       apuntes: "https://alvarolimber.github.io/psych-stats/_book/"
+    - materia: "Mentoría en inteligencia artificial, análisis de datos y herramientas para soluciones tecnológicas"
+      nivel: "Capacitación"
+      detalle: "Fundación Construir"
 - title: "I-2026"
   cursos:
     - materia: "Minería de Datos II"
@@ -30,9 +33,6 @@
       apuntes: "https://alvarolimber.github.io/inv_cuantitativa/_book/"
 - title: "2025"
   cursos:
-    - materia: "Minería de Datos I"
-      nivel: "Pregrado"
-      detalle: "UCB · Economía e Inteligencia de Negocios · II-2025"
     - materia: "Psicoestadística"
       nivel: "Pregrado"
       detalle: "UCB · Psicología · II-2025"
