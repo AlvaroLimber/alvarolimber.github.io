@@ -1,0 +1,11 @@
+# Periodo académico vigente. Al cambiar de periodo: mover este bloque al inicio de
+# docencia_periodos.yml y escribir aquí el nuevo.
+# apuntes: enlace al libro, o "proximamente". pagina: página del curso en docencia/cursos.
+- title: "I-2027"
+  cursos:
+    - materia: "Minería de Datos II"
+      detalle: "UCB · Economía e Inteligencia de Negocios"
+      apuntes: "proximamente"
+    - materia: "Psicoestadística"
+      detalle: "UCB · Psicología"
+      apuntes: "https://alvarolimber.github.io/psych-stats/_book/"

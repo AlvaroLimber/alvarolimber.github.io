@@ -2,6 +2,7 @@
 $card-bg: #f4f6f8 !default;
 $card-border: #dee2e6 !default;
 $footer-bg: #212529 !default;
+$body-bg: #ffffff !default;
 
 /*-- scss:rules --*/
 .navbar-brand img { margin-right: 6px; filter: invert(1); }
@@ -71,4 +72,32 @@ $footer-bg: #212529 !default;
 .btn-outline-primary {
   --bs-btn-color: #{$link-color}; --bs-btn-border-color: #{$link-color};
   --bs-btn-hover-bg: #{$link-color}; --bs-btn-hover-border-color: #{$link-color}; --bs-btn-hover-color: #fff;
+}
+
+// Listas con fecha en columna (Sobre mí y CV)
+.cronologia ul { list-style: none; padding-left: 0; }
+.cronologia li { position: relative; padding: .4rem 0 .4rem 8.5rem; border-bottom: 1px solid $card-border;
+  &:last-child { border-bottom: 0; }
+  > strong:first-child { position: absolute; left: 0; width: 8rem; color: $link-color; font-variant-numeric: tabular-nums; }
+}
+.retrato { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: .5rem; }
+
+// Docencia por periodo académico
+.periodo { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid $card-border; }
+.periodo:last-child { border-bottom: 0; }
+.periodo-id { font-weight: 700; font-size: 1.1rem; color: $link-color; }
+.periodo-cursos { list-style: none; padding: 0; margin: 0;
+  li { margin-bottom: .6rem; } li:last-child { margin-bottom: 0; }
+  .curso { font-weight: 600; margin-right: .35rem; }
+  .curso-det { font-size: .9rem; opacity: .8; margin-right: .35rem; }
+  .badge { font-weight: 500; text-decoration: none; }
+  .badge-apuntes { background: $link-color; color: $body-bg; }
+  .badge-prog, .badge-prox { border: 1px solid $card-border; color: inherit; }
+  .badge-prox { border-style: dashed; }
+}
+.periodo-actual .periodo { background: $card-bg; border: 1px solid $card-border; border-left: 4px solid $link-color; border-radius: .5rem; padding: 1.1rem 1.25rem; }
+@media (max-width: 576px) {
+  .cronologia li { padding-left: 0; > strong:first-child { position: static; display: block; } }
+  .periodo { grid-template-columns: 1fr; gap: .35rem; }
+  .retrato { max-width: 220px; }
 }

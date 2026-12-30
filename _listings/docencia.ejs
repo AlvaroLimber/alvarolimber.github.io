@@ -1,0 +1,20 @@
+<%
+const link = (u, t, cls) => '<a class="badge ' + cls + '" href="' + u + '"' + (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a> ';
+%>
+<div class="periodos">
+<% for (const item of items) { %>
+<div class="periodo" <%= metadataAttrs(item) %>>
+<div class="periodo-id"><%= item.title %></div>
+<ul class="periodo-cursos">
+<% for (const c of item.cursos) {
+  let h = '<li><span class="curso">' + c.materia + '</span> <span class="curso-det">' + c.detalle + '</span> ';
+  if (c.apuntes === 'proximamente') h += '<span class="badge badge-prox">Apuntes: próximamente</span> ';
+  else if (c.apuntes) h += link(c.apuntes, 'Apuntes', 'badge-apuntes');
+  if (c.pagina) h += link(c.pagina, 'Programa', 'badge-prog');
+%>
+<%= h + '</li>' %>
+<% } %>
+</ul>
+</div>
+<% } %>
+</div>

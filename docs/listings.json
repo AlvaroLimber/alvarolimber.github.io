@@ -5,22 +5,7 @@
   },
   {
     "listing": "/docencia/index.html",
-    "items": [
-      "/docencia/cursos/EST133-I2024.html",
-      "/docencia/cursos/DISEXP-II2023.html",
-      "/docencia/cursos/EST133-I2023.html",
-      "/docencia/cursos/EST133-II2023.html",
-      "/docencia/cursos/EST383-I2023.html",
-      "/docencia/cursos/EST104.html",
-      "/docencia/cursos/EST384-II2022.html",
-      "/docencia/cursos/EST383-I21.html",
-      "/docencia/cursos/EST145.html",
-      "/docencia/cursos/EST228.html",
-      "/docencia/cursos/R_aru.html",
-      "/docencia/cursos/EST133.html",
-      "/docencia/cursos/EST383.html",
-      "/docencia/cursos/EST384.html"
-    ]
+    "items": []
   },
   {
     "listing": "/charlas.html",

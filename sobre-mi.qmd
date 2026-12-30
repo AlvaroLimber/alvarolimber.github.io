@@ -1,6 +1,8 @@
 ---
 title: "Sobre mí"
 toc: true
+filters:
+  - _filters/cronologia.lua
 toc-title: "En esta página"
 aliases:
   - "/about.html"
@@ -9,7 +11,7 @@ aliases:
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-3}
-![](images/headshot2026.jpg){width=100% style="border-radius:50%" fig-alt="Foto de Alvaro Chirino"}
+![](images/headshot.jpg){.retrato fig-alt="Foto de Alvaro Chirino"}
 :::
 ::: {.g-col-12 .g-col-md-9}
 Estadístico con más de 15 años de experiencia en diseño muestral, encuestas de hogares, evaluación de impacto y medición de pobreza en Bolivia. Investigador Senior de [Fundación Aru](https://www.aru.org.bo), docente universitario de pregrado y postgrado, y facilitador de cursos nacionales e internacionales en inferencia causal, estrategias de muestreo y programación estadística. Coordinador Nacional del [International Statistical Literacy Project (ISLP-IASE)](https://islp-bolivia.github.io/).
@@ -20,13 +22,16 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 
 ## Formación
 
+::: {.cronologia}
 - **En curso** — Doctorado en Gestión del Desarrollo y Políticas Públicas, Universidad Mayor de San Andrés
 - **2021** — Maestría en Modelaje Matemático, Universidad Mayor de San Andrés. Tesis: *Un indicador dinámico basado en componentes principales como alternativa al índice de necesidades básicas insatisfechas en los censos. Caso de estudio: Bolivia*
 - **2011 – 2016** — Diplomados en Análisis Matemático de Datos, Fundamentos de Modelaje Matemático (UMSA), Evaluación de Políticas Sociales (UCB) y Educación Superior (UMSA)
 - **2011** — Licenciatura en Estadística, Universidad Mayor de San Andrés
+:::
 
 ## Experiencia profesional
 
+::: {.cronologia}
 - **2025 – actual** — Investigador Senior, Fundación Aru
 - **2021 – 2024** — Director Ejecutivo, Fundación Aru
 - **2022 – actual** — Docente, Universidad Católica Boliviana (Economía e Inteligencia de Negocios; Psicología desde 2025)
@@ -35,11 +40,13 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 - **2011 – 2012** — Investigador, Fundación Aru
 - **2010 – 2011** — Especialista en muestreo, Unidad de Calidad Estadística, Instituto Nacional de Estadística (INE)
 - **2008** — Asistente estadístico, Carrera de Estadística, UMSA
+:::
 
 ## Proyectos destacados
 
 Más de 35 estudios coordinados con organismos internacionales, gobiernos y universidades. Una selección:
 
+::: {.cronologia}
 - **2024** — Diagnóstico de Cuidados Obstétricos y Neonatales de Emergencia (CONE/EmONC) en Bolivia. UNFPA. *Coordinador General*
 - **2024** — Estudio sobre experiencias y percepciones del embarazo en adolescentes y sus causas. UNFPA. *Coordinador General*
 - **2024** — Evaluación del impacto del programa de saneamiento de tierras en Bolivia. BID. *Coordinador General*
@@ -50,12 +57,21 @@ Más de 35 estudios coordinados con organismos internacionales, gobiernos y univ
 - **2019** — Índice de Progreso Social (IPS) del Departamento de Tarija. Gobierno Autónomo Departamental de Tarija. *Coordinador Técnico*
 - **2018** — Línea de base del Programa de Cooperación de UNICEF en Bolivia 2018–2022. UNICEF. *Coordinador Técnico*
 - **2017** — Evaluación económica, social y financiera del Programa de Formación Técnica Profesional. COSUDE. *Coordinador Técnico*
+:::
 
 La lista completa está en el [CV](cv.qmd).
 
 ## Formación complementaria
 
-Sampling, Weighting and Estimation (GESIS, Alemania, 2016) · Advanced Topics in Survey Sampling e Introduction to Structural Equation Modeling (IBGE–ENCE, Brasil, 2015) · Practical Bayes for Beginners (ISI World Statistics Congress, 2017) · Evaluación de Impacto, cursos básico e intermedio (CEDLAS–GRADE, 2013–2014) · ArcGIS aplicado a la cartografía estadística (2024).
+::: {.cronologia}
+- **2024** — ArcGIS aplicado a la cartografía estadística
+- **2017** — Practical Bayes for Beginners. ISI World Statistics Congress, Marruecos
+- **2016** — Sampling, Weighting and Estimation. GESIS Summer School, Alemania
+- **2015** — Advanced Topics in Survey Sampling. IBGE–ENCE, Brasil
+- **2015** — Introduction to Structural Equation Modeling. IBGE–ENCE, Brasil
+- **2014** — Evaluación de Impacto, curso intermedio. CEDLAS–GRADE, Perú
+- **2013** — Evaluación de Impacto, curso básico. CEDLAS–GRADE, Argentina
+:::
 
 ## Redes y membresías
 

@@ -49,8 +49,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bb6e399962bb00c49b0a77c8d82d6471.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-98adb02bdba78a5cf6a177b29ed56f44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d1018b487def61027a7349d5703e306a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fb89ee08dde1151426bba978e2171c57.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,20 +81,76 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-cursos .list');
+    const listingTargetEl = window.document.querySelector('#listing-actual .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-universidad','listing-carrera','listing-periodo','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-title-sort'] }],
+      valueNames: ['listing-title','listing-cursos',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author"],
+      searchColumns: ["listing-title","listing-cursos"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-cursos'] = new List('listing-cursos', options);
+    window['quarto-listings']['listing-actual'] = new List('listing-actual', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-periodos .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-cursos',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-cursos"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-periodos'] = new List('listing-periodos', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-archivo .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-cursos',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-cursos"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-archivo'] = new List('listing-archivo', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -206,7 +262,7 @@ window.Quarto = {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -453,7 +509,17 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#periodo-actual" id="toc-periodo-actual" class="nav-link active" data-scroll-target="#periodo-actual">Periodo actual</a></li>
+  <li><a href="#periodos-anteriores" id="toc-periodos-anteriores" class="nav-link" data-scroll-target="#periodos-anteriores">Periodos anteriores</a></li>
+  <li><a href="#tesis-dirigidas" id="toc-tesis-dirigidas" class="nav-link" data-scroll-target="#tesis-dirigidas">Tesis dirigidas</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -477,113 +543,259 @@ window.Quarto = {
 </header>
 
 
-<section id="cursos-actuales" class="level2">
-<h2 class="anchored" data-anchor-id="cursos-actuales">Cursos actuales</h2>
-<table class="table-striped table-hover caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Materia</th>
-<th>Universidad</th>
-<th>Carrera</th>
-<th>Nivel</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Minería de Datos I</td>
-<td>Universidad Católica Boliviana</td>
-<td>Economía e Inteligencia de Negocios</td>
-<td>Pregrado</td>
-</tr>
-<tr class="even">
-<td>Minería de Datos II</td>
-<td>Universidad Católica Boliviana</td>
-<td>Economía e Inteligencia de Negocios</td>
-<td>Pregrado</td>
-</tr>
-<tr class="odd">
-<td>Psicoestadística</td>
-<td>Universidad Católica Boliviana</td>
-<td>Psicología</td>
-<td>Pregrado</td>
-</tr>
-<tr class="even">
-<td>Investigación Cuantitativa</td>
-<td>Universidad Católica Boliviana</td>
-<td>Psicología</td>
-<td>Pregrado</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="apuntes-en-línea" class="level2">
-<h2 class="anchored" data-anchor-id="apuntes-en-línea">Apuntes en línea</h2>
-<p>Libros de apuntes abiertos de mis materias, escritos en R / Quarto.</p>
-<div class="grid">
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/data_mining/_book/">Minería de Datos</a><br>
-<span class="small">UCB · Economía e Inteligencia de Negocios</span></p>
+<p>Materias por periodo académico, con sus apuntes en línea y programas cuando están disponibles.</p>
+<section id="periodo-actual" class="level2">
+<h2 class="anchored" data-anchor-id="periodo-actual">Periodo actual</h2>
+<div id="listing-actual" class="periodo-actual quarto-listing quarto-listing-container-custom">
+<div class="periodos">
+<div class="periodo" data-index="0">
+<div class="periodo-id">
+I-2027
 </div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/psicoestad-stica/_book/">Psicoestadística</a><br>
-<span class="small">UCB · Psicología</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/EST-384/DataMining/_book/">Minería de datos con R</a><br>
-<span class="small">UMSA · Estadística</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/EST-383/bigdata/_book/">Big Data en R</a><br>
-<span class="small">UMSA · Estadística</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/EST-133/_book/">Estadística I</a><br>
-<span class="small">UMSA · Informática</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/EST-145/_book/">Estadística II</a><br>
-<span class="small">UMSA · Informática</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/EST-104/apuntes_v1/_book/">Estadística (Biología)</a><br>
-<span class="small">UMSA · Biología</span></p>
-</div>
-</div>
-<div class="g-col-12 g-col-sm-6 g-col-lg-4">
-<div class="notes-card">
-<p><a href="https://alvarolimber.github.io/MAT-228/_book/">Estadística Social</a><br>
-<span class="small">UMSA · Trabajo Social</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="trayectoria-docente" class="level2">
-<h2 class="anchored" data-anchor-id="trayectoria-docente">Trayectoria docente</h2>
-<ul>
-<li><strong>UCB (2022 – actual):</strong> Minería de Datos I y II; Psicoestadística (2025–2026); Investigación Cuantitativa (2026).</li>
-<li><strong>UMSA, Postgrado en Informática (2024):</strong> Preparación de datos y análisis exploratorio, Maestría en Inteligencia Artificial y Data Science.</li>
-<li><strong>UMSA, Carrera de Estadística (2016 – 2025):</strong> Estadística I y II, Diseños Experimentales, Muestreo I, Estadística Social, Bioestadística, Big Data (pregrado y postgrado), Minería de Datos (maestría), Programación Estadística, Simulación y Modelaje Estadístico, Sistemas de Información Estadística, Indicadores Económicos I y II.</li>
-<li><strong>Cursos y capacitaciones:</strong> Econometría con R (EGPP, 2025); Análisis de datos en R (UCB, 2021); Evaluación de Impacto de Políticas Públicas (ILAIPP, Asunción, 2017); Muestreo, Diplomado en Estadística Matemática (Universidad Técnica de Oruro, 2016).</li>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos II</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span> <span class="badge badge-prox">Apuntes: próximamente</span>
+</li>
+<li>
+<span class="curso">Psicoestadística</span> <span class="curso-det">UCB · Psicología</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/psych-stats/_book/" target="_blank" rel="noopener">Apuntes</a>
+</li>
 </ul>
+</div>
+</div>
+<div class="listing-no-matching d-none">No hay resultados</div>
+</div>
+</section>
+<section id="periodos-anteriores" class="level2">
+<h2 class="anchored" data-anchor-id="periodos-anteriores">Periodos anteriores</h2>
+<div id="listing-periodos" class="quarto-listing quarto-listing-container-custom">
+<div class="periodos">
+<div class="periodo" data-index="0">
+<div class="periodo-id">
+II-2026
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos I</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/data_mining/_book/" target="_blank" rel="noopener">Apuntes</a>
+</li>
+<li>
+<span class="curso">Psicoestadística</span> <span class="curso-det">UCB · Psicología</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/psych-stats/_book/" target="_blank" rel="noopener">Apuntes</a>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="1">
+<div class="periodo-id">
+I-2026
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos II</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span>
+</li>
+<li>
+<span class="curso">Psicoestadística</span> <span class="curso-det">UCB · Psicología</span>
+</li>
+<li>
+<span class="curso">Investigación Cuantitativa</span> <span class="curso-det">UCB · Psicología</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/inv_cuantitativa/_book/" target="_blank" rel="noopener">Apuntes</a>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="2">
+<div class="periodo-id">
+2025
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos II</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span>
+</li>
+<li>
+<span class="curso">Psicoestadística</span> <span class="curso-det">UCB · Psicología</span>
+</li>
+<li>
+<span class="curso">Econometría con R</span> <span class="curso-det">EGPP · Capacitación</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="3">
+<div class="periodo-id">
+2024
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos I y II</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span>
+</li>
+<li>
+<span class="curso">Estadística I</span> <span class="curso-det">UMSA · Informática · I-2024</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-133/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST133-I2024.html">Programa</a>
+</li>
+<li>
+<span class="curso">Diseños Experimentales</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Preparación de datos y análisis exploratorio</span> <span class="curso-det">UMSA · Maestría en IA y Data Science</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="4">
+<div class="periodo-id">
+2023
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos I y II</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span>
+</li>
+<li>
+<span class="curso">Estadística I</span> <span class="curso-det">UMSA · Informática · II-2023</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-133/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST133-II2023.html">Programa</a>
+</li>
+<li>
+<span class="curso">Diseño de Experimentos</span> <span class="curso-det">UMSA · Estadística · II-2023</span> <a class="badge badge-prog" href="cursos/DISEXP-II2023.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística I</span> <span class="curso-det">UMSA · Informática · I-2023</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-133/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST133-I2023.html">Programa</a>
+</li>
+<li>
+<span class="curso">Análisis Masivo de Datos</span> <span class="curso-det">UMSA · Estadística · I-2023</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-383/bigdata/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST383-I2023.html">Programa</a>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="5">
+<div class="periodo-id">
+2022
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Minería de Datos I</span> <span class="curso-det">UCB · Economía e Inteligencia de Negocios</span>
+</li>
+<li>
+<span class="curso">Minería de Datos I (EST-384)</span> <span class="curso-det">UMSA · Estadística · II-2022</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-384/DataMining/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST384-II2022.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística (EST-104)</span> <span class="curso-det">UMSA · Biología · II-2022</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-104/apuntes_v1/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST104.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística II</span> <span class="curso-det">UMSA · Informática</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-145/_book/" target="_blank" rel="noopener">Apuntes</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="listing-no-matching d-none">No hay resultados</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>2016 – 2021
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="listing-archivo" class="quarto-listing quarto-listing-container-custom">
+<div class="periodos">
+<div class="periodo" data-index="0">
+<div class="periodo-id">
+2021
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Programación Estadística I</span> <span class="curso-det">UMSA · Estadística · I-2021</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-383/bigdata/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST383-I21.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística II</span> <span class="curso-det">UMSA · Informática</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-145/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST145.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística Social Aplicada</span> <span class="curso-det">UMSA · Trabajo Social</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/MAT-228/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST228.html">Programa</a>
+</li>
+<li>
+<span class="curso">Análisis de datos en R</span> <span class="curso-det">UCB · Curso</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="1">
+<div class="periodo-id">
+2020
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Programación Estadística I</span> <span class="curso-det">UMSA · Estadística · II-2020</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-383/bigdata/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST383.html">Programa</a>
+</li>
+<li>
+<span class="curso">Programación Estadística II</span> <span class="curso-det">UMSA · Estadística · II-2020</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-384/DataMining/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST384.html">Programa</a>
+</li>
+<li>
+<span class="curso">Estadística I</span> <span class="curso-det">UMSA · Informática · II-2020</span> <a class="badge badge-apuntes" href="https://alvarolimber.github.io/EST-133/_book/" target="_blank" rel="noopener">Apuntes</a> <a class="badge badge-prog" href="cursos/EST133.html">Programa</a>
+</li>
+<li>
+<span class="curso">Taller de introducción a R</span> <span class="curso-det">Fundación Aru · Taller abierto</span> <a class="badge badge-prog" href="cursos/R_aru.html">Programa</a>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="2">
+<div class="periodo-id">
+2019
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Muestreo I</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Estadística Social</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="3">
+<div class="periodo-id">
+2018
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Muestreo I</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Estadística I</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Simulación</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="4">
+<div class="periodo-id">
+2017
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Programación Estadística</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Sistemas de Información Estadística</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Evaluación de Impacto de Políticas Públicas</span> <span class="curso-det">ILAIPP · Asunción, Paraguay</span>
+</li>
+</ul>
+</div>
+<div class="periodo" data-index="5">
+<div class="periodo-id">
+2016
+</div>
+<ul class="periodo-cursos">
+<li>
+<span class="curso">Indicadores Económicos I y II</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Simulación y Modelaje Estadístico</span> <span class="curso-det">UMSA · Estadística</span>
+</li>
+<li>
+<span class="curso">Muestreo</span> <span class="curso-det">Universidad Técnica de Oruro · Diplomado en Estadística Matemática</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="listing-no-matching d-none">No hay resultados</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="tesis-dirigidas" class="level2">
 <h2 class="anchored" data-anchor-id="tesis-dirigidas">Tesis dirigidas</h2>
@@ -665,331 +877,6 @@ window.Quarto = {
 <span class="badge text-bg-light border">Machine learning</span>
 </div>
 </div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
-</section>
-<section id="archivo-de-cursos" class="level2">
-<h2 class="anchored" data-anchor-id="archivo-de-cursos">Archivo de cursos</h2>
-<p>Páginas con programa, apuntes, evaluación y clases grabadas de cada curso.</p>
-<div id="listing-cursos" class="quarto-listing quarto-listing-container-table">
-<div class="listing-actions-group">
-   <div class="input-group input-group-sm quarto-listing-sort">
-    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
-    <select id="listing-cursos-sort" class="form-select" aria-label="Ordenar por" onchange="window['quarto-listings']['listing-cursos'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
-      <option value="" disabled="" selected="" hidden="">Ordenar por</option>
-      <option value="index" data-direction="asc">Por defecto</option>
-      <option value="listing-title-sort" data-direction="asc">
-        Materia
-      </option>
-      <option value="listing-periodo" data-direction="asc">
-        Periodo
-      </option>
-      <option value="listing-universidad" data-direction="asc">
-        Universidad
-      </option>
-    </select>
-  </div>
-    <div class="input-group input-group-sm quarto-listing-filter">
-      <span class="input-group-text"><i class="bi bi-search"></i></span>
-      <input type="text" class="search form-control" placeholder="Filtro">
-    </div>
-</div>
-<table class="quarto-listing-table table">
-<thead>
-<tr>
-
-<th>
-<a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Materia</a>
-</th>
-
-<th>
-<a class="sort" data-sort="listing-universidad" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Universidad</a>
-</th>
-
-<th>
-Carrera
-</th>
-
-<th>
-<a class="sort" data-sort="listing-periodo" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Periodo</a>
-</th>
-
-<th>
-Temas
-</th>
-
-</tr>
-</thead>
-<tbody class="list">
-
-<tr data-index="0" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1706760000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="359" data-listing-title-sort="Estadística I (EST-133)" data-listing-filename-sort="EST133-I2024.qmd">
-<td>
-<a href="../docencia/cursos/EST133-I2024.html" class="title listing-title">Estadística I (EST-133)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Informática</span>
-</td>
-<td>
-<span class="listing-periodo">I-2024</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="1" data-categories="ZGlzZSVDMyVCMW9zJTIwZXhwZXJpbWVudGFsZXMlMkNjYXVzYWw=" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="96" data-listing-title-sort="Diseño de Experimentos" data-listing-filename-sort="DISEXP-II2023.qmd">
-<td>
-<a href="../docencia/cursos/DISEXP-II2023.html" class="title listing-title">Diseño de Experimentos</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">II-2023</span>
-</td>
-<td>
-<span class="listing-categories">diseños experimentales, causal</span>
-</td>
-
-</tr>
-
-<tr data-index="2" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="396" data-listing-title-sort="Estadística I (EST-133)" data-listing-filename-sort="EST133-I2023.qmd">
-<td>
-<a href="../docencia/cursos/EST133-I2023.html" class="title listing-title">Estadística I (EST-133)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Informática</span>
-</td>
-<td>
-<span class="listing-periodo">I-2023</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="3" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="354" data-listing-title-sort="Estadística I (EST-133)" data-listing-filename-sort="EST133-II2023.qmd">
-<td>
-<a href="../docencia/cursos/EST133-II2023.html" class="title listing-title">Estadística I (EST-133)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Informática</span>
-</td>
-<td>
-<span class="listing-periodo">II-2023</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="4" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ2JpZyUyMGRhdGE=" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="598" data-listing-title-sort="Análisis Masivo de datos - Programación Estadística I" data-listing-filename-sort="EST383-I2023.qmd">
-<td>
-<a href="../docencia/cursos/EST383-I2023.html" class="title listing-title">Análisis Masivo de datos - Programación Estadística I</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">I-2023</span>
-</td>
-<td>
-<span class="listing-categories">estadística, big data</span>
-</td>
-
-</tr>
-
-<tr data-index="5" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1644465600000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="491" data-listing-title-sort="Estadística (EST-104)" data-listing-filename-sort="EST104.qmd">
-<td>
-<a href="../docencia/cursos/EST104.html" class="title listing-title">Estadística (EST-104)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Biología</span>
-</td>
-<td>
-<span class="listing-periodo">II-2022</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="6" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ2RhdGElMjBtaW5pbmc=" data-listing-date-sort="1643688000000" data-listing-file-modified-sort="1798583580498" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="176" data-listing-title-sort="Minería de datos I - Programación Estadística 2" data-listing-filename-sort="EST384-II2022.qmd">
-<td>
-<a href="../docencia/cursos/EST384-II2022.html" class="title listing-title">Minería de datos I - Programación Estadística 2</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">II-2022</span>
-</td>
-<td>
-<span class="listing-categories">estadística, data mining</span>
-</td>
-
-</tr>
-
-<tr data-index="7" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ2JpZyUyMGRhdGE=" data-listing-date-sort="1612843200000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="741" data-listing-title-sort="Programación Estadística I (EST-383)" data-listing-filename-sort="EST383-I21.qmd">
-<td>
-<a href="../docencia/cursos/EST383-I21.html" class="title listing-title">Programación Estadística I (EST-383)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">I-2021</span>
-</td>
-<td>
-<span class="listing-categories">estadística, big data</span>
-</td>
-
-</tr>
-
-<tr data-index="8" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1612152000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="939" data-listing-title-sort="Estadística II (EST-145)" data-listing-filename-sort="EST145.qmd">
-<td>
-<a href="../docencia/cursos/EST145.html" class="title listing-title">Estadística II (EST-145)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Informática</span>
-</td>
-<td>
-<span class="listing-periodo">2021</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="9" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1612152000000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="398" data-listing-title-sort="Estadística Social Aplicada (MAT-228)" data-listing-filename-sort="EST228.qmd">
-<td>
-<a href="../docencia/cursos/EST228.html" class="title listing-title">Estadística Social Aplicada (MAT-228)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Trabajo Social</span>
-</td>
-<td>
-<span class="listing-periodo">2021</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="10" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ1I=" data-listing-date-sort="1594440000000" data-listing-file-modified-sort="1798583591285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="37" data-listing-title-sort="Taller de introducción a R" data-listing-filename-sort="R_aru.qmd">
-<td>
-<a href="../docencia/cursos/R_aru.html" class="title listing-title">Taller de introducción a R</a>
-</td>
-<td>
-<span class="listing-universidad">Fundación Aru</span>
-</td>
-<td>
-<span class="listing-carrera">Taller abierto</span>
-</td>
-<td>
-<span class="listing-periodo">2020</span>
-</td>
-<td>
-<span class="listing-categories">estadística, R</span>
-</td>
-
-</tr>
-
-<tr data-index="11" data-categories="ZXN0YWQlQzMlQURzdGljYQ==" data-listing-date-sort="1580529600000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="403" data-listing-title-sort="Estadística I (EST-133)" data-listing-filename-sort="EST133.qmd">
-<td>
-<a href="../docencia/cursos/EST133.html" class="title listing-title">Estadística I (EST-133)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Informática</span>
-</td>
-<td>
-<span class="listing-periodo">II-2020</span>
-</td>
-<td>
-<span class="listing-categories">estadística</span>
-</td>
-
-</tr>
-
-<tr data-index="12" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ2JpZyUyMGRhdGE=" data-listing-date-sort="1580529600000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="332" data-listing-title-sort="Programación Estadística I (EST-383)" data-listing-filename-sort="EST383.qmd">
-<td>
-<a href="../docencia/cursos/EST383.html" class="title listing-title">Programación Estadística I (EST-383)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">II-2020</span>
-</td>
-<td>
-<span class="listing-categories">estadística, big data</span>
-</td>
-
-</tr>
-
-<tr data-index="13" data-categories="ZXN0YWQlQzMlQURzdGljYSUyQ2RhdGElMjBtaW5pbmc=" data-listing-date-sort="1580529600000" data-listing-file-modified-sort="1798583484668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="278" data-listing-title-sort="Programación Estadística 2 (EST-384)" data-listing-filename-sort="EST384.qmd">
-<td>
-<a href="../docencia/cursos/EST384.html" class="title listing-title">Programación Estadística 2 (EST-384)</a>
-</td>
-<td>
-<span class="listing-universidad">UMSA</span>
-</td>
-<td>
-<span class="listing-carrera">Estadística</span>
-</td>
-<td>
-<span class="listing-periodo">II-2020</span>
-</td>
-<td>
-<span class="listing-categories">estadística, data mining</span>
-</td>
-
-</tr>
-
-</tbody>
-</table>
 <div class="listing-no-matching d-none">No hay resultados</div>
 </div>
 
