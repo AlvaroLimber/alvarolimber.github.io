@@ -25,7 +25,7 @@ listing:
     sort: "year desc"
 ---
 
-Materias por periodo académico, con sus apuntes en línea y programas cuando están disponibles.
+Materias de pregrado y posgrado por periodo académico, con sus apuntes en línea y programas cuando están disponibles.
 
 ## Periodo actual
 

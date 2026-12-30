@@ -6,6 +6,7 @@ bibliography: publicaciones.bib
 csl: apa.csl
 nocite: "@*"
 toc: true
+toc-depth: 2
 filters:
   - _filters/cronologia.lua
 toc-title: "Secciones"
@@ -56,13 +57,23 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 
 ## Docencia universitaria
 
+### Posgrado
+
 ::: {.cronologia}
-- **2025 – actual** — Universidad Católica Boliviana, Psicología: Psicoestadística, Investigación Cuantitativa
-- **2022 – actual** — Universidad Católica Boliviana, Economía e Inteligencia de Negocios: Minería de Datos I y II
-- **2024** — UMSA, Maestría en IA y Data Science: Preparación de datos y análisis exploratorio
-- **2016 – 2025** — UMSA, Carrera de Estadística: Estadística I y II, Muestreo I, Diseños Experimentales, Bioestadística, Estadística Social, Análisis de Datos Masivos, Programación Estadística, Simulación y Modelaje, Sistemas de Información Estadística
-- **2017** — ILAIPP, Asunción: Evaluación de Impacto de Políticas Públicas
-- **2016** — Universidad Técnica de Oruro, Diplomado en Estadística Matemática: Muestreo
+- **2026** — Aprendizaje Supervisado. Diplomado en Data Driven AI – Inteligencia Artificial Guiada por Datos, Escuela de Gestión Pública Plurinacional (EGPP)
+- **2026** — Fundamentos de Análisis de Datos. Maestría en Inteligencia Artificial y Gestión de Datos para Finanzas, Economía y Negocios, Universidad Católica Boliviana
+- **2024** — Preparación de datos y análisis exploratorio. Maestría en IA y Data Science, UMSA
+- **2024** — Minería de Datos. Maestría, Carrera de Estadística, UMSA
+- **2023** — Big Data. Postgrado, Carrera de Estadística, UMSA
+- **2016** — Muestreo. Diplomado en Estadística Matemática, Universidad Técnica de Oruro
+:::
+
+### Pregrado
+
+::: {.cronologia}
+- **2025 – actual** — Psicoestadística e Investigación Cuantitativa. Psicología, Universidad Católica Boliviana
+- **2022 – actual** — Minería de Datos I y II. Economía e Inteligencia de Negocios, Universidad Católica Boliviana
+- **2016 – 2025** — Estadística I y II, Muestreo I, Diseños Experimentales, Bioestadística, Estadística Social, Análisis de Datos Masivos, Programación Estadística, Simulación y Modelaje, Sistemas de Información Estadística. Carrera de Estadística, UMSA
 :::
 
 ## Proyectos de investigación seleccionados
@@ -89,6 +100,7 @@ Estadístico con más de 15 años de experiencia en diseño muestral, encuestas 
 - **2025** — Expositor, mesa de trabajo *Perspectivas del voto*. Friedrich Ebert Stiftung (FES).
 - **2021** — Línea base para la evaluación del PEI 2017–2021. Banco de Desarrollo Productivo (BDP).
 - **2021** — Proyectista y docente del curso *Análisis de datos en R*. Universidad Católica Boliviana.
+- **2017** — Facilitador del curso *Evaluación de Impacto de Políticas Públicas*. ILAIPP, Asunción, Paraguay.
 :::
 
 ## Tesis dirigidas

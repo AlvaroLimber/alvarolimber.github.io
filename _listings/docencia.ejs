@@ -1,20 +1,25 @@
 <%
-const link = (u, t, cls) => '<a class="badge ' + cls + '" href="' + u + '"' + (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a> ';
+// Cada curso: nivel (Pregrado | Posgrado | Capacitación), materia, detalle, apuntes, pagina
+const niveles = ['Posgrado', 'Pregrado', 'Capacitación'];
+const link = (u, t, cls) => '<a class="badge ' + cls + '" href="' + u + '"' + (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>';
+const fila = (c) => {
+  let b = '';
+  if (c.apuntes === 'proximamente') b += '<span class="badge badge-prox">Apuntes: próximamente</span>';
+  else if (c.apuntes) b += link(c.apuntes, 'Apuntes', 'badge-apuntes');
+  if (c.pagina) b += link(c.pagina, 'Programa', 'badge-prog');
+  return '<li><div><span class="curso">' + c.materia + '</span><span class="curso-det">' + c.detalle + '</span></div>' + (b ? '<div class="curso-links">' + b + '</div>' : '') + '</li>';
+};
 %>
 <div class="periodos">
 <% for (const item of items) { %>
 <div class="periodo" <%= metadataAttrs(item) %>>
 <div class="periodo-id"><%= item.title %></div>
-<ul class="periodo-cursos">
-<% for (const c of item.cursos) {
-  let h = '<li><span class="curso">' + c.materia + '</span> <span class="curso-det">' + c.detalle + '</span> ';
-  if (c.apuntes === 'proximamente') h += '<span class="badge badge-prox">Apuntes: próximamente</span> ';
-  else if (c.apuntes) h += link(c.apuntes, 'Apuntes', 'badge-apuntes');
-  if (c.pagina) h += link(c.pagina, 'Programa', 'badge-prog');
-%>
-<%= h + '</li>' %>
-<% } %>
-</ul>
+<div class="periodo-niveles">
+<% for (const n of niveles) { const cs = item.cursos.filter((c) => c.nivel === n); if (cs.length) { %>
+<div class="nivel nivel-<%= n.toLowerCase().replace('ó','o') %>"><div class="nivel-id"><%= n %></div>
+<ul class="periodo-cursos"><%= cs.map(fila).join('') %></ul></div>
+<% } } %>
+</div>
 </div>
 <% } %>
 </div>

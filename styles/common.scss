@@ -86,10 +86,15 @@ $body-bg: #ffffff !default;
 .periodo { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid $card-border; }
 .periodo:last-child { border-bottom: 0; }
 .periodo-id { font-weight: 700; font-size: 1.1rem; color: $link-color; }
+.nivel + .nivel { margin-top: 1.1rem; }
+.nivel-id { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem; }
+.nivel-posgrado .nivel-id { color: $link-color; opacity: 1; }
 .periodo-cursos { list-style: none; padding: 0; margin: 0;
-  li { margin-bottom: .6rem; } li:last-child { margin-bottom: 0; }
-  .curso { font-weight: 600; margin-right: .35rem; }
-  .curso-det { font-size: .9rem; opacity: .8; margin-right: .35rem; }
+  li { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .6rem; }
+  li:last-child { margin-bottom: 0; }
+  .curso { display: block; font-weight: 600; line-height: 1.35; }
+  .curso-det { display: block; font-size: .875rem; opacity: .8; line-height: 1.4; }
+  .curso-links { display: flex; gap: .35rem; flex-shrink: 0; padding-top: .15rem; }
   .badge { font-weight: 500; text-decoration: none; }
   .badge-apuntes { background: $link-color; color: $body-bg; }
   .badge-prog, .badge-prox { border: 1px solid $card-border; color: inherit; }
@@ -99,5 +104,6 @@ $body-bg: #ffffff !default;
 @media (max-width: 576px) {
   .cronologia li { padding-left: 0; > strong:first-child { position: static; display: block; } }
   .periodo { grid-template-columns: 1fr; gap: .35rem; }
+  .periodo-cursos li { flex-direction: column; gap: .3rem; }
   .retrato { max-width: 220px; }
 }
